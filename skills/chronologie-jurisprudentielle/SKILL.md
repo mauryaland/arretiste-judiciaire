@@ -20,7 +20,7 @@ Trois usages :
 
 ## Outils
 
-| Besoin | En local (mcp-magistrat-civil) | Dans le cloud |
+| Besoin | En local (serveurs du plugin arretiste-judiciaire) | Dans le cloud |
 |---|---|---|
 | Chercher des arrêts | `judilibre_search` (chamber, formation, publication, dates ; `operator="and"` dès qu'il y a plusieurs mots et un tri par date) | LibreJustice `search_decisions` : `seat` (`FR.CC`, `FR.CC.CRIMINELLE`…), `publication` (`PUBLIE_BULLETIN`, `PUBLIE_RAPPORT`, `COMMUNIQUE`), `solution`, `date_from`/`date_to`, `sort: "date_desc"`, `legal_article` (`"code-civil|1240"`). Prends les chemins dans `facets`. |
 | Lire un arrêt | `judilibre_get_decision(id=…)` : le texte découpé en zones (moyens, motivation, dispositif), le visa, les rapprochements (« dans le même sens », « en sens contraire »), la décision attaquée et la chronologie de l'affaire ; `format_markdown=false` donne la réponse brute de l'API | LibreJustice `get_decision` (sommaire, texte, `case_chronology`) |

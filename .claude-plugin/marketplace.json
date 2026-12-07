@@ -1,12 +1,12 @@
 {
-  "name": "mcp-magistrat-civil",
-  "description": "Plugin magistrat-civil : serveurs MCP Judilibre et Légifrance, compétences raisonnement-juridique, chronologie-jurisprudentielle et detection-divergences.",
+  "name": "arretiste-judiciaire",
+  "description": "Plugin arretiste-judiciaire : jurisprudence et textes de l'ordre judiciaire (civil et pénal), serveurs MCP Judilibre et Légifrance, compétences raisonnement-juridique, chronologie-jurisprudentielle et detection-divergences.",
   "owner": {
     "name": "Amaury Fouret"
   },
   "plugins": [
     {
-      "name": "magistrat-civil",
+      "name": "arretiste-judiciaire",
       "source": "./",
       "description": "Serveurs MCP Judilibre et Légifrance, capacités raisonnement-juridique, chronologie-jurisprudentielle et detection-divergences."
     }

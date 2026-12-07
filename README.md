@@ -1,6 +1,6 @@
-# MCP Magistrat Civil
+# Arrêtiste judiciaire
 
-Serveurs MCP (Model Context Protocol) et compétences juridiques pour accéder aux bases juridiques françaises et structurer le travail d'un magistrat civil. Le dépôt s'installe d'un coup comme plugin Claude Code, ou à la main dans Claude Desktop.
+Serveurs MCP (Model Context Protocol) et compétences juridiques pour accéder aux bases juridiques françaises et travailler la jurisprudence de l'ordre judiciaire, en matière civile comme pénale (la juridiction administrative n'est pas couverte). La méthode de raisonnement fournie aujourd'hui est celle du jugement civil ; une compétence de raisonnement pénal est prévue. Le dépôt s'installe d'un coup comme plugin Claude Code, ou à la main dans Claude Desktop.
 
 Ce projet permet à Claude d'accéder à :
 - **Judilibre** : jurisprudence de la Cour de cassation et des juridictions du fond
@@ -14,9 +14,9 @@ Et de suivre trois méthodes :
 ## Structure du dépôt
 
 ```
-mcp-magistrat-civil/
+arretiste-judiciaire/
 ├── .claude-plugin/
-│   ├── plugin.json                 # Manifeste du plugin magistrat-civil
+│   ├── plugin.json                 # Manifeste du plugin arretiste-judiciaire
 │   └── marketplace.json            # Catalogue de plugins (ce dépôt)
 ├── .mcp.json                       # Lancement des serveurs par le plugin
 ├── servers/
@@ -63,7 +63,7 @@ Les deux serveurs passent par [PISTE](https://piste.gouv.fr/), le portail des AP
 
 ## Installation comme plugin Claude Code (recommandé)
 
-Le plugin `magistrat-civil` réunit les deux serveurs et les trois compétences.
+Le plugin `arretiste-judiciaire` réunit les deux serveurs et les trois compétences.
 
 ### 1. Installer les dépendances Python
 
@@ -80,15 +80,15 @@ pip install -r requirements.txt
 Dans Claude Code :
 
 ```
-/plugin marketplace add mauryaland/mcp-magistrat-civil
-/plugin install magistrat-civil@mcp-magistrat-civil
+/plugin marketplace add mauryaland/arretiste-judiciaire
+/plugin install arretiste-judiciaire@arretiste-judiciaire
 ```
 
 Ou depuis un clone local, par exemple pour tester une modification :
 
 ```
-/plugin marketplace add ./mcp-magistrat-civil
-/plugin install magistrat-civil@mcp-magistrat-civil
+/plugin marketplace add ./arretiste-judiciaire
+/plugin install arretiste-judiciaire@arretiste-judiciaire
 ```
 
 Les mêmes commandes existent hors session : `claude plugin marketplace add …` et `claude plugin install …`.
@@ -97,7 +97,7 @@ Les mêmes commandes existent hors session : `claude plugin marketplace add …`
 
 À l'activation, Claude Code demande la clé Judilibre, le client ID et le client secret PISTE. Ils sont rangés dans le trousseau du système et transmis aux serveurs : le fichier `.env` n'est pas utilisé dans ce mode.
 
-Les compétences apparaissent avec le préfixe du plugin : `magistrat-civil:raisonnement-juridique`, `magistrat-civil:chronologie-jurisprudentielle`, `magistrat-civil:detection-divergences`.
+Les compétences apparaissent avec le préfixe du plugin : `arretiste-judiciaire:raisonnement-juridique`, `arretiste-judiciaire:chronologie-jurisprudentielle`, `arretiste-judiciaire:detection-divergences`.
 
 ## Installation manuelle (Claude Desktop)
 
@@ -106,8 +106,8 @@ Le plugin sert Claude Code (terminal, ou mode Code de l'application). Pour le ch
 ### 1. Cloner le dépôt
 
 ```bash
-git clone https://github.com/mauryaland/mcp-magistrat-civil.git
-cd mcp-magistrat-civil
+git clone https://github.com/mauryaland/arretiste-judiciaire.git
+cd arretiste-judiciaire
 ```
 
 ### 2. Créer un environnement virtuel (recommandé)
@@ -157,14 +157,14 @@ Ajouter dans le fichier de configuration de Claude Desktop :
   "mcpServers": {
     "judilibre": {
       "command": "python",
-      "args": ["/chemin/absolu/vers/mcp-magistrat-civil/servers/judilibre_mcp_server.py"],
+      "args": ["/chemin/absolu/vers/arretiste-judiciaire/servers/judilibre_mcp_server.py"],
       "env": {
         "JUDILIBRE_API_KEY": "votre_cle_api"
       }
     },
     "legifrance": {
       "command": "python",
-      "args": ["/chemin/absolu/vers/mcp-magistrat-civil/servers/legifrance_mcp_server.py"],
+      "args": ["/chemin/absolu/vers/arretiste-judiciaire/servers/legifrance_mcp_server.py"],
       "env": {
         "PISTE_CLIENT_ID": "votre_client_id",
         "PISTE_CLIENT_SECRET": "votre_client_secret"
@@ -174,7 +174,7 @@ Ajouter dans le fichier de configuration de Claude Desktop :
 }
 ```
 
-Avec un environnement virtuel, remplacer `python` par le chemin de son interpréteur (par exemple `/chemin/absolu/vers/mcp-magistrat-civil/venv/bin/python`).
+Avec un environnement virtuel, remplacer `python` par le chemin de son interpréteur (par exemple `/chemin/absolu/vers/arretiste-judiciaire/venv/bin/python`).
 
 ### 6. Importer les compétences
 
